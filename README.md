@@ -11,32 +11,17 @@
 ✅ **Lưu IP** - Tự động lưu lịch sử các IP đã kết nối  
 ✅ **Giao diện trực quan** - Dễ sử dụng với các tùy chọn rõ ràng  
 
-## Yêu cầu hệ thống
+## Windows build and packaging
 
-- Windows 10/11
-- .NET 6.0 hoặc cao hơn
-- ADB (Android Debug Bridge)
-- Scrcpy
-
-## Cách cài đặt
-
-### Bước 1: Cài đặt .NET 6.0 Runtime
-Tải và cài đặt từ: https://dotnet.microsoft.com/download/dotnet/6.0
-
-### Bước 2: Build ứng dụng
+Requires Windows 10/11 64-bit and the .NET SDK. Publish a self-contained executable:
 
 ```powershell
-cd ScrcpyController
-dotnet restore
-dotnet build --configuration Release
+dotnet publish ScrcpyController.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
 ```
 
-### Bước 3: Chạy ứng dụng
+Copy `adb.exe`, `scrcpy.exe`, `scrcpy-server`, and the accompanying DLLs from the scrcpy Windows distribution into `publish`, then run `publish\ScrcpyController.exe`. Copy the entire `publish` folder to other machines; the controller executable does not include the external scrcpy tools. The published app does not require a separate .NET runtime installation.
 
-```powershell
-cd bin\Release\net6.0-windows
-.\ScrcpyController.exe
-```
+The project targets .NET 6, which is out of support.
 
 ## Hướng dẫn sử dụng
 
