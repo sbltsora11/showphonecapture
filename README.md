@@ -13,7 +13,9 @@
 
 ## Windows build and packaging
 
-Requires Windows 10/11 64-bit and the .NET SDK. Publish a self-contained executable:
+The ready-to-run Windows 64-bit build is in `publish/`. Clone with Git LFS installed (`git lfs install` before cloning) to download the controller executable, then run `publish\ScrcpyController.exe`. Keep the whole folder together.
+
+To build from source, install the .NET SDK and publish a self-contained executable:
 
 ```powershell
 dotnet publish ScrcpyController.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
